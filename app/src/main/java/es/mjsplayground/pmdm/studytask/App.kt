@@ -9,9 +9,6 @@ import androidx.compose.ui.Modifier
 @Composable
 fun App() {
     Scaffold { padding ->
-        Box(Modifier.padding(padding).fillMaxSize(),
-            contentAlignment = Alignment.Center) {
-            Text("Pendientes: ${SampleTask().count { it.done }}")
-        }
+        Box(Modifier.padding(padding)) {HomeScreen(SampleTask())}
     }
 }
