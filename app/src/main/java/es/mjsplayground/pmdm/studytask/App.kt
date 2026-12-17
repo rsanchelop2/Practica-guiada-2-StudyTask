@@ -16,6 +16,7 @@ import kotlinx.serialization.Serializable
 @Composable
 fun App() {
     var tasks by remember { mutableStateOf(SampleTask()) }
+    var nextId by remember { mutableStateOf(3L) }
     val nav = rememberNavController()
     Scaffold { padding ->
         NavHost(nav, startDestination = Home, modifier = Modifier.padding(padding)) {
@@ -26,7 +27,10 @@ fun App() {
                     onNew = { nav.navigate(NewTask) },
                     onDetail = { nav.navigate(Detail(it)) })
             }
-            composable<NewTask> { Button(onClick = { nav.popBackStack() }) { Text("Volver") } }
+            composable<NewTask> { NewTaskScreen(onSave = { title, subject ->
+                tasks = tasks + StudyTask(nextId++, title, subject)
+                nav.popBackStack()
+            }, onBack = { nav.popBackStack() }) }
             composable<Detail> { entry ->
                 val id = entry.toRoute<Detail>().id
                 DetailScreen(tasks.find { it.id == id }, onBack = { nav.popBackStack() })

@@ -5,6 +5,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
@@ -48,5 +49,22 @@ fun DetailScreen(task: StudyTask?, onBack: () -> Unit) {
             Text(if (task.done) "Completada" else "Pendiente")
         }
         Button(onClick = onBack) { Text("Volver") }
+    }
+}
+
+@Composable
+fun NewTaskScreen(onSave: (String, String) -> Unit, onBack: () -> Unit) {
+    var title by rememberSaveable { mutableStateOf("") }
+    var subject by rememberSaveable { mutableStateOf("") }
+    val valid = title.isNotBlank() && subject.isNotBlank()
+    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("Nueva tarea", style = MaterialTheme.typography.headlineMedium)
+        OutlinedTextField(value = title, onValueChange = { title = it },
+            label = { Text("Título") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        OutlinedTextField(value = subject, onValueChange = { subject = it },
+            label = { Text("Asignatura") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        if (!valid) Text("Completa ambos campos")
+        Button(onClick = { onSave(title.trim(), subject.trim()) }, enabled = valid) { Text("Guardar") }
+        OutlinedButton(onClick = onBack) { Text("Cancelar") }
     }
 }
