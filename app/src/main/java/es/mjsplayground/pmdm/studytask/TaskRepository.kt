@@ -1,7 +1,4 @@
 package es.mjsplayground.pmdm.studytask
-
-import javax.security.auth.Subject
-
 class TaskRepository {
     private var tasks = SampleTask()
     private var nextId = (tasks.maxOfOrNull { it.id } ?: 0L) + 1L
